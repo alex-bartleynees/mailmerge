@@ -17,13 +17,13 @@
       devShells = forEachSupportedSystem ({ pkgs }: {
         default = pkgs.mkShell {
           packages = with pkgs; [
-            (with dotnetCorePackages; combinePackages [ sdk_10_0 ])
+            (with dotnetCorePackages; combinePackages [ sdk_11_0 ])
             csharp-ls
           ];
 
           shellHook = ''
             mkdir -p "$HOME/.nuget/NuGet"
-            export DOTNET_ROOT="${pkgs.dotnetCorePackages.sdk_10_0}"
+            export DOTNET_ROOT="${pkgs.dotnetCorePackages.sdk_11_0}"
             export DOTNET_CLI_TELEMETRY_OPTOUT=1
             export DOTNET_NOLOGO=1
             export PATH="$HOME/.dotnet/tools:$PATH"

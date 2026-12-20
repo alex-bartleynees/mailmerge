@@ -72,7 +72,7 @@ internal sealed class WorkspaceDirectory(TimeProvider clock)
 
         var name = DefaultName(group);
         // ON CONFLICT makes concurrent first requests from the same shop safe.
-        await db.Database.ExecuteSqlInterpolatedAsync(
+        await db.Database.ExecuteSqlAsync(
             $"""
              INSERT INTO workspaces (keycloak_group, name, retention_days, opt_out_hash_key, created)
              VALUES ({group}, {name}, {Workspace.DefaultRetentionDays}, {RandomNumberGenerator.GetBytes(32)}, {clock.GetUtcNow()})
