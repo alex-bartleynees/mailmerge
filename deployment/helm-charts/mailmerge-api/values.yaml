@@ -3,7 +3,7 @@ namespace: "mailmerge"
 image:
   repository: creativefree/mailmerge-api
   pullPolicy: IfNotPresent
-  tag: "11ec798"
+  tag: "99981bd"
 
 imagePullSecrets: []
 nameOverride: ""
